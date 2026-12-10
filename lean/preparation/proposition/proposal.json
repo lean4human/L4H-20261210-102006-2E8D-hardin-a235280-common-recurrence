@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $n,k$, let $T(n,k)$ count the indexed $(n+1)\\times(k+1)$ arrays with entries in $\\{0,1,2,3,4\\}$",
+      "id": "indexed-grid",
+      "lean_fragment": "abbrev hardinA235280Grid (n k : ℕ) := Fin (n + 1) × Fin (k + 1) → Fin (4 + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every contiguous $2\\times2$ block $\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}$ satisfies $|(a+d)-(b+c)|=5$.",
+      "id": "every-contiguous-block",
+      "lean_fragment": "def hardinA235280Legal {n k : ℕ} (a : hardinA235280Grid n k) : Prop :=\n  ∀ (r : Fin n) (c : Fin k),\n    Int.natAbs (((a (r.castSucc, c.castSucc)).val : ℤ) + ((a (r.succ, c.succ)).val : ℤ) -\n      (((a (r.castSucc, c.succ)).val : ℤ) + ((a (r.succ, c.castSucc)).val : ℤ))) = 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each indexed array is counted individually.",
+      "id": "literal-cardinality",
+      "lean_fragment": "noncomputable def hardinA235280Count (n k : ℕ) : ℕ :=\n  Nat.card {a : hardinA235280Grid n k // hardinA235280Legal a}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two table indices start at $1$. The recurrence uses integer arithmetic and starts at varying index $10$ in either direction, including slices whose fixed index is $1$.",
+      "id": "positive-indices-and-first-window",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ), 0 < n → 0 < k →\n    ((hardinA235280Count (n + 9) k : ℤ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With signed lag coefficients $(c_1,\\ldots,c_9)=(1,15,-15,-80,80,180,-180,-144,144)$",
+      "id": "signed-order-nine-lags",
+      "lean_fragment": "    ((hardinA235280Count (n + 9) k : ℤ) =\n      (hardinA235280Count (n + 8) k : ℤ) + 15 * (hardinA235280Count (n + 7) k : ℤ)\n        - 15 * (hardinA235280Count (n + 6) k : ℤ) - 80 * (hardinA235280Count (n + 5) k : ℤ)\n        + 80 * (hardinA235280Count (n + 4) k : ℤ) + 180 * (hardinA235280Count (n + 3) k : ℤ)\n        - 180 * (hardinA235280Count (n + 2) k : ℤ) - 144 * (hardinA235280Count (n + 1) k : ℤ)\n        + 144 * (hardinA235280Count n k : ℤ)) ∧\n    ((hardinA235280Count n (k + 9) : ℤ) =\n      (hardinA235280Count n (k + 8) : ℤ) + 15 * (hardinA235280Count n (k + 7) : ℤ)\n        - 15 * (hardinA235280Count n (k + 6) : ℤ) - 80 * (hardinA235280Count n (k + 5) : ℤ)\n        + 80 * (hardinA235280Count n (k + 4) : ℤ) + 180 * (hardinA235280Count n (k + 3) : ℤ)\n        - 180 * (hardinA235280Count n (k + 2) : ℤ) - 144 * (hardinA235280Count n (k + 1) : ℤ)\n        + 144 * (hardinA235280Count n k : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(n+9,k)&=\\sum_{j=1}^{9} c_j\\,T(n+9-j,k),\\\\",
+      "id": "vary-first-index",
+      "lean_fragment": "    ((hardinA235280Count (n + 9) k : ℤ) =\n      (hardinA235280Count (n + 8) k : ℤ) + 15 * (hardinA235280Count (n + 7) k : ℤ)\n        - 15 * (hardinA235280Count (n + 6) k : ℤ) - 80 * (hardinA235280Count (n + 5) k : ℤ)\n        + 80 * (hardinA235280Count (n + 4) k : ℤ) + 180 * (hardinA235280Count (n + 3) k : ℤ)\n        - 180 * (hardinA235280Count (n + 2) k : ℤ) - 144 * (hardinA235280Count (n + 1) k : ℤ)\n        + 144 * (hardinA235280Count n k : ℤ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(n,k+9)&=\\sum_{j=1}^{9} c_j\\,T(n,k+9-j).",
+      "id": "vary-second-index",
+      "lean_fragment": "    ((hardinA235280Count n (k + 9) : ℤ) =\n      (hardinA235280Count n (k + 8) : ℤ) + 15 * (hardinA235280Count n (k + 7) : ℤ)\n        - 15 * (hardinA235280Count n (k + 6) : ℤ) - 80 * (hardinA235280Count n (k + 5) : ℤ)\n        + 80 * (hardinA235280Count n (k + 4) : ℤ) + 180 * (hardinA235280Count n (k + 3) : ℤ)\n        - 180 * (hardinA235280Count n (k + 2) : ℤ) - 144 * (hardinA235280Count n (k + 1) : ℤ)\n        + 144 * (hardinA235280Count n k : ℤ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b76bfb532e4991fefe6a7fb72436f9d580010693",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the two integer recurrences for the exact subtype count on positive indices. The fixed cited theorem supplies both equations with the published lag order.",
+      "credit": "R. H. Hardin recorded the empirical common law in A235280 and the signed column-nine lags in A235279. TrureTuring contributors proved the two-direction claim in the cited fixed declaration.",
+      "motivation": "The conjecture asks for a single signed recurrence for the whole array table. In any fixed row or column, the first nine values determine each later value under that law.",
+      "statement": "For positive integers $n,k$, let $T(n,k)$ count the indexed $(n+1)\\times(k+1)$ arrays with entries in $\\{0,1,2,3,4\\}$ such that every contiguous $2\\times2$ block $\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}$ satisfies $|(a+d)-(b+c)|=5$.\n\nWith signed lag coefficients $(c_1,\\ldots,c_9)=(1,15,-15,-80,80,180,-180,-144,144)$, Hardin’s conjecture is that for every $n,k\\ge 1$, both of the following identities hold.\n\n$$\n\\begin{aligned}\nT(n+9,k)&=\\sum_{j=1}^{9} c_j\\,T(n+9-j,k),\\\\\nT(n,k+9)&=\\sum_{j=1}^{9} c_j\\,T(n,k+9-j).\n\\end{aligned}\n$$",
+      "title": "Hardin’s common order-9 recurrence conjecture for OEIS A235280"
+    },
+    "zh": {
+      "contribution": "Lean 目标对合法带指标数组取基数，规定两项指标为正，并断言两个方向的整数递推等式。固定上游声明证明了这两式，滞后顺序与原文相同。",
+      "credit": "R. H. Hardin 在 A235280 记载了经验性的行列递推猜想，并在 A235279 给出了第九列的带符号滞后系数。TrureTuring 团队在所引固定声明中证明了两个方向。",
+      "motivation": "这个猜想为整张数组计数表指定一条带符号的递推律。固定一行或一列后，前九项决定此后各项。",
+      "statement": "对正整数 $n,k$，令 $T(n,k)$ 为元素取自 $\\{0,1,2,3,4\\}$ 的带指标 $(n+1)\\times(k+1)$ 数组的个数，其中每个连续的 $2\\times2$ 子块 $\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}$ 都满足 $|(a+d)-(b+c)|=5$。\n\n取带符号的滞后系数 $(c_1,\\ldots,c_9)=(1,15,-15,-80,80,180,-180,-144,144)$。Hardin 猜想下列两个等式对每对 $n,k\\ge 1$ 都成立。\n\n$$\n\\begin{aligned}\nT(n+9,k)&=\\sum_{j=1}^{9} c_j\\,T(n+9-j,k),\\\\\nT(n,k+9)&=\\sum_{j=1}^{9} c_j\\,T(n,k+9-j).\n\\end{aligned}\n$$",
+      "title": "Hardin 关于 OEIS A235280 行列共用九阶递推的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-102006-2E8D-hardin-a235280-common-recurrence",
+  "review_scope": {
+    "boundary_cases": "The first left-hand varying index is ten. The right side uses indices nine through one at that first window, and the fixed index may equal one in either direction.",
+    "correspondence": {
+      "conclusion": "Every positive pair satisfies two integer equalities. The first advances the first index, the second advances the second index, and both expand the same nine signed lags.",
+      "correspondence": "The bilingual displays and the expanded Lean equalities use exactly the A235279 lags. When the varying left index is x+9, lag j accesses x+9−j, with the other index held fixed.",
+      "definitions": "A235280 NAME fixes the dimensions, symbols and local difference of diagonal sums. The frozen target counts literal legal grids using a finite indexed function type, an integer absolute difference, and Nat.card.",
+      "hypotheses": "The table starts at index one, with column one explicitly included in A235280 FORMULA. The source table and scope of the row and column claims give positive base and fixed indices. Every contiguous block must satisfy the legal grid condition.",
+      "reviewer": "site-review-yTtO7FgX0v28uPhSZc3B4XkFl8b_7v0UXkxtCrin7jA",
+      "scope": "The registered claim is the common order-nine law in the two axes. The adjacent diagonal calculation is conditional on that law, the first column has its own displayed order-four formula, and the alphabet comparison occupies COMMENTS. The common law allows a slice to satisfy a shorter recurrence as well.",
+      "source_statement": "A235280 revision 9 FORMULA asserts empirically that all rows and columns satisfy the same order-nine recurrence. A235279 revision 9 gives the signed lags for column nine of that table."
+    },
+    "dependencies": "The target imports Mathlib and defines the grid, local legality and subtype count directly. The proof uses a separate pinned upstream module whose literal count specializes to the same definitions.",
+    "domains": "Both table indices are positive natural numbers. Array entries are the integers zero through four realized by Fin (4 + 1). The recurrence identities are in ℤ.",
+    "nonvacuity": "The table starts with T(1,1) = 40. More generally the period-two repetition of the block with rows (1,0) and (0,4) gives admissible arrays of every required size.",
+    "preparer": "site-publication-b76bfb532e4991fefe6a7fb72436f9d580010693",
+    "reviewer": "site-review-yTtO7FgX0v28uPhSZc3B4XkFl8b_7v0UXkxtCrin7jA",
+    "source_sha256": "0d7258dcc391a2d2a682a6488892d17216b295da69f712a02318c13975143cc2",
+    "target_digest": "4fac89c449957e4287ead12ae33c75c4ef13790a8d7a738896e0bb52a0024eee"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A235280, FORMULA, first and last lines (rev. #9, 18 June 2022, internal lines 19 and 22), “apparently all rows and columns satisfy the same order 9 recurrence”. NAME and OFFSET specify the arrays and positive indices. The signed lags are in A235279, FORMULA (rev. #9, internal line 7).",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin recorded the common recurrence as empirical in A235280 and gave the signed coefficient list for column 9 in A235279. The fixed TrureTuring declaration a235280_all_rows_and_columns proves the recurrence with those coefficients in both directions for all positive indices.",
+    "revision": "b76bfb532e4991fefe6a7fb72436f9d580010693",
+    "sha256": "0d7258dcc391a2d2a682a6488892d17216b295da69f712a02318c13975143cc2"
+  },
+  "source_digest": "0d7258dcc391a2d2a682a6488892d17216b295da69f712a02318c13975143cc2",
+  "sources": {
+    "README.md": {
+      "sha256": "0d7258dcc391a2d2a682a6488892d17216b295da69f712a02318c13975143cc2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev hardinA235280Grid (n k : ℕ) := Fin (n + 1) × Fin (k + 1) → Fin (4 + 1)\n\ndef hardinA235280Legal {n k : ℕ} (a : hardinA235280Grid n k) : Prop :=\n  ∀ (r : Fin n) (c : Fin k),\n    Int.natAbs (((a (r.castSucc, c.castSucc)).val : ℤ) + ((a (r.succ, c.succ)).val : ℤ) -\n      (((a (r.castSucc, c.succ)).val : ℤ) + ((a (r.succ, c.castSucc)).val : ℤ))) = 5\n\nnoncomputable def hardinA235280Count (n k : ℕ) : ℕ :=\n  Nat.card {a : hardinA235280Grid n k // hardinA235280Legal a}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ), 0 < n → 0 < k →\n    ((hardinA235280Count (n + 9) k : ℤ) =\n      (hardinA235280Count (n + 8) k : ℤ) + 15 * (hardinA235280Count (n + 7) k : ℤ)\n        - 15 * (hardinA235280Count (n + 6) k : ℤ) - 80 * (hardinA235280Count (n + 5) k : ℤ)\n        + 80 * (hardinA235280Count (n + 4) k : ℤ) + 180 * (hardinA235280Count (n + 3) k : ℤ)\n        - 180 * (hardinA235280Count (n + 2) k : ℤ) - 144 * (hardinA235280Count (n + 1) k : ℤ)\n        + 144 * (hardinA235280Count n k : ℤ)) ∧\n    ((hardinA235280Count n (k + 9) : ℤ) =\n      (hardinA235280Count n (k + 8) : ℤ) + 15 * (hardinA235280Count n (k + 7) : ℤ)\n        - 15 * (hardinA235280Count n (k + 6) : ℤ) - 80 * (hardinA235280Count n (k + 5) : ℤ)\n        + 80 * (hardinA235280Count n (k + 4) : ℤ) + 180 * (hardinA235280Count n (k + 3) : ℤ)\n        - 180 * (hardinA235280Count n (k + 2) : ℤ) - 144 * (hardinA235280Count n (k + 1) : ℤ)\n        + 144 * (hardinA235280Count n k : ℤ))\n",
+    "state": "preparing",
+    "target_digest": "4fac89c449957e4287ead12ae33c75c4ef13790a8d7a738896e0bb52a0024eee"
+  },
+  "target_id": "proposition"
+}
