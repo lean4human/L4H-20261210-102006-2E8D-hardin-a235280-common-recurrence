@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-102006-2E8D-hardin-a235280-common-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $n,k$, let $T(n,k)$ count the indexed $(n+1)\\times(k+1)$ arrays with entries in $\\{0,1,2,3,4\\}$ such that every contiguous $2\\times2$ block $\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}$ satisfies $|(a+d)-(b+c)|=5$.\n\nWith signed lag coefficients $(c_1,\\ldots,c_9)=(1,15,-15,-80,80,180,-180,-144,144)$, Hardin’s conjecture is that for every $n,k\\ge 1$, both of the following identities hold.\n\n$$\n\\begin{aligned}\nT(n+9,k)&=\\sum_{j=1}^{9} c_j\\,T(n+9-j,k),\\\\\nT(n,k+9)&=\\sum_{j=1}^{9} c_j\\,T(n,k+9-j).\n\\end{aligned}\n$$",
+          "title": "Hardin’s common order-9 recurrence conjecture for OEIS A235280",
+          "value": "The conjecture fixes one signed recurrence for the entire table. For any fixed positive index, the first nine counts along the other index determine all later counts."
+        },
+        "zh": {
+          "statement": "对正整数 $n,k$，令 $T(n,k)$ 为元素取自 $\\{0,1,2,3,4\\}$ 的带指标 $(n+1)\\times(k+1)$ 数组的个数，其中每个连续的 $2\\times2$ 子块 $\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}$ 都满足 $|(a+d)-(b+c)|=5$。\n\n取带符号的滞后系数 $(c_1,\\ldots,c_9)=(1,15,-15,-80,80,180,-180,-144,144)$。Hardin 猜想下列两个等式对每对 $n,k\\ge 1$ 都成立。\n\n$$\n\\begin{aligned}\nT(n+9,k)&=\\sum_{j=1}^{9} c_j\\,T(n+9-j,k),\\\\\nT(n,k+9)&=\\sum_{j=1}^{9} c_j\\,T(n,k+9-j).\n\\end{aligned}\n$$",
+          "title": "Hardin 关于 OEIS A235280 行列共用九阶递推的猜想",
+          "value": "猜想为整张计数表指定同一条带符号递推。固定任一正指标后，沿另一指标的前九个计数就能确定其余各项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A235280, FORMULA, first and last lines (rev. #9, 18 June 2022, internal lines 19 and 22), “apparently all rows and columns satisfy the same order 9 recurrence”. NAME and OFFSET specify the arrays and positive indices. The signed lags are in A235279, FORMULA (rev. #9, internal line 7).",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin recorded the common recurrence as empirical in A235280 and gave the signed coefficient list for column 9 in A235279. The fixed TrureTuring declaration a235280_all_rows_and_columns proves the recurrence with those coefficients in both directions for all positive indices.",
+        "revision": "b76bfb532e4991fefe6a7fb72436f9d580010693",
+        "sha256": "0d7258dcc391a2d2a682a6488892d17216b295da69f712a02318c13975143cc2"
+      },
+      "state": "preparing",
+      "target_digest": "4fac89c449957e4287ead12ae33c75c4ef13790a8d7a738896e0bb52a0024eee"
+    }
+  }
 }
