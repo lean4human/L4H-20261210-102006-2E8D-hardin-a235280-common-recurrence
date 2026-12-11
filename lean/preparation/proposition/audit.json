@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = k = 1 the domain has four ordered cells and represents the 2 by 2 grid. Rectangular grids with either dimension equal to two are included.",
+      "clause": "indexed-grid",
+      "conclusion": "The grid type realizes the indexed arrays of the NAME. The legal subtype and the two conclusions are supplied by the corresponding source clauses.",
+      "definitions": "Fin (n + 1) × Fin (k + 1) is the set of ordered cell positions. A function assigns each cell one of the five elements of Fin (4 + 1).",
+      "dependencies": "The product and function types use Mathlib’s finite indices. Positivity is required by the proposition and does not enter the definition of the ambient grid.",
+      "hypotheses": "The stated domain gives at least two rows and two columns. The only restrictions at the grid type are the dimensions and the five-symbol alphabet.",
+      "nonvacuity": "For every positive n and k the grid type admits an all-zero assignment. The contiguous-block rule is considered on that inhabited ambient type.",
+      "quantifiers": "The manuscript sets n and k independently to positive integers. The grid definition takes two natural indices and the final target imposes both positivity hypotheses.",
+      "scope_and_credit": "The five symbols and shifted dimensions follow Hardin’s A235280 NAME and OFFSET. These are labeled cell positions, as in the source arrays.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a 2 by 2 array there is exactly one block. The last admissible initial row and column also select their respective next indices inside the array.",
+      "clause": "every-contiguous-block",
+      "conclusion": "Int.natAbs of the integer difference equals five exactly when the two diagonal sums differ by five in absolute value, as required by the NAME.",
+      "definitions": "castSucc and succ select the current and next index. The diagonal corners use the paired current and paired next indices, while the other two corners form the other diagonal.",
+      "dependencies": "The clause uses the frozen grid definition and Mathlib finite successors and integer absolute value. It introduces no hypothesis about symmetry or arithmetic modulo five.",
+      "hypotheses": "All four cell values are coerced to integers before summing and subtracting, so the test permits both signs of the diagonal difference.",
+      "nonvacuity": "The 2 by 2 block with rows (1,0) and (0,4) has difference five. Its period-two repetition satisfies the rule on every positive rectangle.",
+      "quantifiers": "For each candidate grid the universal binders cover every initial row r in Fin n and column c in Fin k, so each contiguous block is tested once.",
+      "scope_and_credit": "A235280 NAME gives the constant-stress rule of five. The related alphabet comparison changes the parameters for other counts and has its own COMMENTS clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = k = 1 the type counts all qualifying indexed blocks. The source table gives forty at that coordinate and starts both indices there.",
+      "clause": "literal-cardinality",
+      "conclusion": "The resulting natural number is the value T(n,k) in the manuscript. It is cast to the integers in the recurrence where signed coefficients are used.",
+      "definitions": "Nat.card is the natural cardinality of the subtype of hardinA235280Grid consisting of assignments satisfying hardinA235280Legal.",
+      "dependencies": "The count uses the frozen ambient grid, the frozen legality predicate and Nat.card. Its finiteness comes from the finite domain and alphabet.",
+      "hypotheses": "Every entry belongs to the five-symbol alphabet of the ambient grid. Membership in the subtype is determined entirely by the contiguous-block condition.",
+      "nonvacuity": "The ambient function type is finite and so is the legal subtype. The admissible block with rows (1,0) and (0,4) gives a counted grid at (1,1).",
+      "quantifiers": "For each choice of n and k the subtype contains exactly the indexed grids satisfying the local condition, one element for each qualifying assignment.",
+      "scope_and_credit": "The cardinality implements Hardin’s NAME as a count of indexed arrays. It counts a transposed or reflected array individually whenever the assignment differs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes (1,1), (1,k) and (n,1). Its positive base indices keep the first recurrence window wholly inside the indexed table.",
+      "clause": "positive-indices-and-first-window",
+      "conclusion": "At base index one the left-hand varying index is ten, and the nine right-hand terms run from index nine down to index one.",
+      "definitions": "Each index is the corresponding size minus one. Adding nine to a varying index gives the left side at the first position of the new recurrence value.",
+      "dependencies": "The index bounds are natural-number hypotheses. Integer casts are applied to the counts for the signed arithmetic in the following equalities.",
+      "hypotheses": "A235280 starts its table at T(1,1), explicitly includes column one, and extends the recurrence to all rows and columns. Every lag stays within the positive table indices.",
+      "nonvacuity": "Both positivity hypotheses hold when n and k are one. This pair fixes a concrete first recurrence window and is present in the source table.",
+      "quantifiers": "The target quantifies universally over both natural indices and requires 0 < n and 0 < k before asserting the two recurrence equalities.",
+      "scope_and_credit": "The table begins at its first positive pair, with the explicitly identified column one included by Hardin. The nine lags give the first left-hand varying index of ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lag-nine coefficient is 144 and attaches to the unshifted count. At positive base index one it multiplies the first table entry of the chosen slice.",
+      "clause": "signed-order-nine-lags",
+      "conclusion": "In both expansions the signed factors by lag are 1, 15, negative 15, negative 80, 80, 180, negative 180, negative 144 and 144.",
+      "definitions": "Lag j multiplies the entry whose varying index is the left-hand index minus j. Thus the coefficient vector from lag one to lag nine matches the displayed order.",
+      "dependencies": "A235279 revision 9 FORMULA supplies the signed lag values, and its CROSSREFS identifies it as column 9 of A235280. A235280 applies that same rule to the full table.",
+      "hypotheses": "Both recurrences use integer-valued casts of natural counts. This places the negative coefficients and subtractions in integer arithmetic.",
+      "nonvacuity": "The fixed vector gives nine explicit terms for every positive pair. Both axes have a first admissible window at the base pair (1,1).",
+      "quantifiers": "The coefficient vector is a single fixed sequence for every positive pair of indices, used in descending lag order along each of the two axes.",
+      "scope_and_credit": "Hardin published the coefficient row empirically for column nine. The fixed TrureTuring theorem proves the shared law with those nine coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the left coordinate is 10 and the right coordinates range from 9 to 1. The fixed coordinate k can itself equal 1.",
+      "clause": "vary-first-index",
+      "conclusion": "The first equality advances the first table coordinate and uses all nine signed terms in the same order as the first displayed summation.",
+      "definitions": "The left side uses the count at (n+9,k). Lag j uses the count at (n+9-j,k), and the formal expansion writes the offsets eight down to zero.",
+      "dependencies": "The first conjunct uses the literal count and the lag vector from A235279. It is the first equality in the fixed upstream theorem at lines 445 to 448.",
+      "hypotheses": "Both indices start at one and the coefficient list is fixed. The right side consists of integer casts of legal-grid cardinalities in the same column.",
+      "nonvacuity": "The first-axis equality applies to positive slices that exist in the published table, including the column at k = 1 with its first window starting at n = 10.",
+      "quantifiers": "For every positive n and k the first conjunct gives an identity at fixed k while n takes each allowed base index.",
+      "scope_and_credit": "Hardin’s common law includes all columns, with column nine providing the signed coefficients and column one explicitly mentioned in the FORMULA.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the left coordinate is 10 and the right coordinates range from 9 to 1. The fixed coordinate n can itself equal 1.",
+      "clause": "vary-second-index",
+      "conclusion": "The second equality advances the second coordinate and applies the exact same signed lag vector as the first equality.",
+      "definitions": "The left side uses the count at (n,k+9). Lag j uses the count at (n,k+9-j), with expanded offsets eight down to zero.",
+      "dependencies": "The second conjunct uses the same literal count and signed coefficients, and matches the second equality in the fixed upstream theorem at lines 449 to 452.",
+      "hypotheses": "The positivity assumptions apply also to this equality. Every term is an integer cast of a count of the same type of array, within the same row.",
+      "nonvacuity": "The row at n = 1 occurs in the source table. Its first eligible equation starts at k = 10 and uses nine positive table indices.",
+      "quantifiers": "For every positive n and k the second conjunct gives an identity at fixed n while k takes each allowed base index.",
+      "scope_and_credit": "Hardin’s FORMULA explicitly extends the order-nine rule to all rows. The fixed TrureTuring theorem proves that direction together with all columns.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c5adb6a3154994e1e15730cac71387521532ed9dea1a3ec058cb61208334edfb",
+  "repository": "lean4human/L4H-20261210-102006-2E8D-hardin-a235280-common-recurrence",
+  "reviewer_operation": "site-review-yTtO7FgX0v28uPhSZc3B4XkFl8b_7v0UXkxtCrin7jA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target cover the NAME, the positive-indexed table and both directions of the single all-axes FORMULA in A235280 revision 9. A235279 revision 9 supplies all nine signed lags. The recurrence uses positive base and fixed indices, includes fixed index one, and starts at varying index ten. The same entry gives the alphabet comparison in COMMENTS, the first-column order-four formula on its own line, and a diagonal computation expressly conditional on the common recurrence. The revision dates attest the cited wording and the 2014 date is the entry attribution.",
+  "source_digest": "0d7258dcc391a2d2a682a6488892d17216b295da69f712a02318c13975143cc2",
+  "target_id": "proposition"
+}

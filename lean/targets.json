@@ -24,6 +24,30 @@
           "value": "猜想为整张计数表指定同一条带符号递推。固定任一正指标后，沿另一指标的前九个计数就能确定其余各项。"
         }
       },
+      "review": {
+        "boundary_cases": "The first left-hand varying index is ten. The right side uses indices nine through one at that first window, and the fixed index may equal one in either direction.",
+        "correspondence": {
+          "conclusion": "Every positive pair satisfies two integer equalities. The first advances the first index, the second advances the second index, and both expand the same nine signed lags.",
+          "correspondence": "The bilingual displays and the expanded Lean equalities use exactly the A235279 lags. When the varying left index is x+9, lag j accesses x+9−j, with the other index held fixed.",
+          "definitions": "A235280 NAME fixes the dimensions, symbols and local difference of diagonal sums. The frozen target counts literal legal grids using a finite indexed function type, an integer absolute difference, and Nat.card.",
+          "hypotheses": "The table starts at index one, with column one explicitly included in A235280 FORMULA. The source table and scope of the row and column claims give positive base and fixed indices. Every contiguous block must satisfy the legal grid condition.",
+          "reviewer": "site-review-yTtO7FgX0v28uPhSZc3B4XkFl8b_7v0UXkxtCrin7jA",
+          "scope": "The registered claim is the common order-nine law in the two axes. The adjacent diagonal calculation is conditional on that law, the first column has its own displayed order-four formula, and the alphabet comparison occupies COMMENTS. The common law allows a slice to satisfy a shorter recurrence as well.",
+          "source_statement": "A235280 revision 9 FORMULA asserts empirically that all rows and columns satisfy the same order-nine recurrence. A235279 revision 9 gives the signed lags for column nine of that table."
+        },
+        "dependencies": "The target imports Mathlib and defines the grid, local legality and subtype count directly. The proof uses a separate pinned upstream module whose literal count specializes to the same definitions.",
+        "domains": "Both table indices are positive natural numbers. Array entries are the integers zero through four realized by Fin (4 + 1). The recurrence identities are in ℤ.",
+        "evidence": {
+          "audit_sha256": "d588b4dd45feaeb537ef4082f33de38f377b97a9f5e2ba81badf095e6011c15e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c5adb6a3154994e1e15730cac71387521532ed9dea1a3ec058cb61208334edfb"
+        },
+        "nonvacuity": "The table starts with T(1,1) = 40. More generally the period-two repetition of the block with rows (1,0) and (0,4) gives admissible arrays of every required size.",
+        "preparer": "site-publication-b76bfb532e4991fefe6a7fb72436f9d580010693",
+        "reviewer": "site-review-yTtO7FgX0v28uPhSZc3B4XkFl8b_7v0UXkxtCrin7jA",
+        "source_sha256": "0d7258dcc391a2d2a682a6488892d17216b295da69f712a02318c13975143cc2",
+        "target_digest": "4fac89c449957e4287ead12ae33c75c4ef13790a8d7a738896e0bb52a0024eee"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "b76bfb532e4991fefe6a7fb72436f9d580010693",
         "sha256": "0d7258dcc391a2d2a682a6488892d17216b295da69f712a02318c13975143cc2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4fac89c449957e4287ead12ae33c75c4ef13790a8d7a738896e0bb52a0024eee"
     }
   }
